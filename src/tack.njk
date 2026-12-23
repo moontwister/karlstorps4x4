@@ -1,0 +1,24 @@
+---
+permalink: /tack/
+eleventyExcludeFromCollections: true
+---
+{% set tel = site.phone | replace(" ", "") | replace("-", "") %}<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Tack för ditt meddelande – {{ site.brand }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+<main class="thanks-page">
+  <div class="contact-form-card form-success">
+    <h1 class="form-title">Tack, meddelandet är skickat!</h1>
+    <p>Vi svarar så snart vi kan. Har du bråttom? Ring <a href="tel:{{ tel }}">{{ site.phone }}</a>.</p>
+    <a href="/" class="btn btn-primary" style="color:var(--white);">Till startsidan</a>
+  </div>
+</main>
+</body>
+</html>

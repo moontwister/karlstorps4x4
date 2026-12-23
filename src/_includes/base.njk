@@ -159,18 +159,50 @@
     sections.forEach(s => obs.observe(s));
   }
 
+  // Kontaktformuläret skickas till Netlify Forms utan att sidan laddas om.
+  // Utan JavaScript skickas det ändå, och besökaren hamnar på /tack/.
   const cf = document.getElementById('contactForm');
-  if (cf) cf.addEventListener('submit', e => {
+  if (cf) cf.addEventListener('submit', async e => {
     e.preventDefault();
-    const data = new FormData(e.target);
+    const btn = document.getElementById('formSubmit');
+    const errorEl = document.getElementById('formError');
+    const data = new FormData(cf);
     const name = data.get('name') || '';
     const email = data.get('email') || '';
     const phone = data.get('phone') || '';
     const vehicle = data.get('vehicle') || '';
     const message = data.get('message') || '';
-    const subject = encodeURIComponent(`Förfrågan från ${name}${vehicle ? ' – ' + vehicle : ''}`);
+    const subject = `Förfrågan från ${name}${vehicle ? ' – ' + vehicle : ''}`;
+    data.set('form-name', cf.getAttribute('name'));
+    data.set('subject', subject);
+
+    const btnText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Skickar…';
+    errorEl.hidden = true;
+    try {
+      const res = await fetch(cf.getAttribute('action'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString()
+      });
+      if (!res.ok) throw new Error(res.status);
+      const successEl = document.getElementById('formSuccess');
+      document.getElementById('formSuccessEmail').textContent = email;
+      document.getElementById('formWrap').hidden = true;
+      successEl.hidden = false;
+      successEl.focus({ preventScroll: true });
+      successEl.scrollIntoView({ block: 'center' });
+      return;
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = btnText;
+    }
+
+    // Misslyckades: texten står kvar, och mejllänken fylls i med samma innehåll.
     const bodyLines = [ message, '', '---', `Namn: ${name}`, email ? `E-post: ${email}` : '', phone ? `Telefon: ${phone}` : '', vehicle ? `Fordon: ${vehicle}` : '' ].filter(Boolean).join('\n');
-    window.location.href = `mailto:{{ site.email }}?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+    document.getElementById('formErrorMail').href = `mailto:{{ site.email }}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+    errorEl.hidden = false;
   });
 </script>
 

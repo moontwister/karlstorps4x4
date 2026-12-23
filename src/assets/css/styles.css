@@ -857,6 +857,38 @@ h3.timeline-title {
   transition: background 0.2s, transform 0.15s;
 }
 .form-submit:hover { background: var(--green-light); transform: translateY(-1px); }
+.form-submit:disabled { opacity: 0.65; cursor: default; transform: none; }
+
+.form-trap { display: none; }
+
+.form-error {
+  margin-top: 14px;
+  padding: 12px 15px;
+  font-size: 14px;
+  color: #8a1f1f;
+  background: #fdf1f0;
+  border: 1px solid #e9b9b5;
+  border-radius: var(--radius);
+}
+.form-error a { color: inherit; font-weight: 600; }
+
+.form-error a[href^="tel:"], .form-success a[href^="tel:"] { white-space: nowrap; }
+
+.form-success { outline: none; }
+.form-success p { margin-top: 10px; overflow-wrap: anywhere; }
+.form-success a { color: var(--green); font-weight: 600; }
+
+/* ── TACK-SIDA (formulär skickat utan JavaScript) ── */
+.thanks-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--cream);
+}
+.thanks-page .contact-form-card { max-width: 520px; width: 100%; }
+.thanks-page .btn { margin-top: 24px; }
 
 /* ── FOOTER ── */
 footer {

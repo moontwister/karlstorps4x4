@@ -203,9 +203,13 @@ layout: base.njk
         </div>
       </div>
       <div class="contact-form-card">
+        <div id="formWrap">
         <div class="form-title">Skicka ett meddelande</div>
-        <p class="form-sub">Beskriv vilken del du söker och vilket fordon det gäller. Knappen öppnar ditt e-postprogram.</p>
-        <form id="contactForm">
+        <p class="form-sub">Beskriv vilken del du söker och vilket fordon det gäller.</p>
+        {# Tas emot av Netlify Forms. Fältet "email" blir svarsadress i mejlet till butiken. #}
+        <form id="contactForm" name="kontakt" method="POST" action="/tack/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="subject" value="Ny förfrågan från karlstorps4x4.se" />
+          <p class="form-trap"><label>Fyll inte i det här fältet <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
           <div class="form-row">
             <div class="form-group">
               <label for="name">Namn</label>
@@ -213,7 +217,7 @@ layout: base.njk
             </div>
             <div class="form-group">
               <label for="email">E-post</label>
-              <input type="email" id="email" name="email" placeholder="din@epost.se" autocomplete="email" />
+              <input type="email" id="email" name="email" placeholder="din@epost.se" required autocomplete="email" />
             </div>
           </div>
           <div class="form-group">
@@ -236,9 +240,16 @@ layout: base.njk
             <label for="message">Meddelande</label>
             <textarea id="message" name="message" placeholder="Beskriv vilken del du söker..." required></textarea>
           </div>
-          <button type="submit" class="form-submit">Öppna e-post →</button>
+          <button type="submit" class="form-submit" id="formSubmit">Skicka meddelande →</button>
+          <p class="form-error" id="formError" role="alert" hidden>Meddelandet kunde inte skickas. Försök igen, <a id="formErrorMail" href="mailto:{{ site.email }}">skicka det som mejl</a> eller ring <a href="tel:{{ tel }}">{{ site.phone }}</a>.</p>
           <p class="form-helper">Du kan också ringa direkt: <a href="tel:{{ tel }}" style="color:var(--green); font-weight:600;">{{ site.phone }}</a></p>
         </form>
+        </div>
+        <div class="form-success" id="formSuccess" tabindex="-1" hidden>
+          <div class="form-title">Tack, meddelandet är skickat!</div>
+          <p>Vi svarar till <strong id="formSuccessEmail"></strong> så snart vi kan.</p>
+          <p>Har du bråttom? Ring <a href="tel:{{ tel }}">{{ site.phone }}</a>.</p>
+        </div>
       </div>
     </div>
   </div>
